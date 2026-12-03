@@ -1,0 +1,17 @@
+{
+  "name": "back-end",
+  "version": "1.0.0",
+  "description": "this is my first backend object ",
+  "license": "ISC",
+  "author": "FATIMA",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "node . server.js",
+    "dev": "nodemon server.js"
+
+  },
+  "dependencies": {
+    "express.js": "^1.0.0"
+  }
+}
