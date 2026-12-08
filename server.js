@@ -112,9 +112,27 @@
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 import express from"express"
 const app = express()
 const port = 3000
+app.use(express.json())
 
 
 let student =[{  
@@ -133,36 +151,98 @@ let student =[{
 
 {
  name :"ayesha",
-  id :4,
+  id :2,
   class:1,
   course :"node .js"
 },
 {
  name :"ali",
-  id :4,
+  id :3,
   class:6,
   course :"express.js"
 }
 ]
 
 
-// app.get (`/students/:id`,function (req,res) {
-//   res.json(student)
-// } )
-app.get (`/students/:id`,(req,res)=>{
-let paramsId = req.params .id
+
+
+
+
+
+
+
+
+
+// put
+
+app.put (`/updateStudent/:id`,(req,res)=>{
+let paramsId= Number(req.params.id)
+
 let std =student .find (function (s) {
+return s.id === paramsId
+})
+std.id= req.body.id
+std.name= req.body.name
+std.class= req.body.class
+std.course= req.body.course
+ res.json(student)
+})
+
+
+// patch
+app.patch (`/newStudent/:id`,(req,res)=>{
+let paramsId= Number(req.params.id)
+
+let std =student .find (function (s) {
+return s.id === paramsId
+})
+Object.assign(std  ,req.body)
+ res.json(student)
+})
+
+
+
+
+
+// get
+
+app.get (`/students/:id`,function (req,res) {
+  res.json(student)
+} )
+
+
+app.get (`/students/:id`,(req,res)=>{
+let paramsId =Number(req.params.id)
+let std =student.find (function (s) {
   return s.id === paramsId
 })
-returnres.json(std)
+return res.json(std)
+})
+
+// post
+
+app.post (`/createStudents`,()=>{
+  student.push (req.body)
+  res.json(student)
 })
 
 
 
-// app.post (`/createStudents`,()=>{
-//   students.push (req.body)
-//   res.json(students)
-// })
+
+// delete
+
+app.delete(`/deleteStudents/:id`,(req,res)=>{
+let paramsId= Number(req.params.id)
+student=student.filter(function (s) {
+  return s.id !==paramsId
+})
+res.json(student)
+})
+
+
+
+
+
 
 
 
