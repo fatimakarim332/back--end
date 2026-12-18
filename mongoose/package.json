@@ -1,0 +1,19 @@
+{
+  "name": "mongoose",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "fatima",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "test": "node server.js",
+    " dev": "node server .js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "expres": "^0.0.5",
+    "mongoose": "^9.13.4",
+    "nodemon": "^3.1.14"
+  }
+}
